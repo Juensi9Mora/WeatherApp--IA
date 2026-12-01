@@ -1,0 +1,936 @@
+/* Paleta satelital oscura e interfaz editorial HUD alineada a la izquierda. */
+:root {
+  color-scheme: dark;
+  --night: #050a14;
+  --glass: rgba(6, 11, 22, 0.72);
+  --glass-hover: rgba(9, 16, 32, 0.82);
+  --glass-border: rgba(148, 197, 255, 0.28);
+  --white: #f7f5ef;
+  --mist: #e2e8f0;
+  --muted: #b8c4d0;
+  --accent: #f1b77a;
+  --accent-strong: #ffd6a5;
+  --telemetry-cyan: #38bdf8;
+  --telemetry-emerald: #34d399;
+  --display: Georgia, "Times New Roman", serif;
+  --sans: "Arial", "Helvetica Neue", sans-serif;
+  --gutter: clamp(1.25rem, 3.5vw, 3rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 20rem;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 20rem;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 72% 48%, #0c1d36 0%, var(--night) 72%);
+  color: var(--white);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* La escena queda confinada al área de resultados y nunca cubre los controles. */
+#escena-clima {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.82;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+#escena-clima:active {
+  cursor: grabbing;
+}
+
+/* Alineación editorial a la izquierda para dejar libre el escenario 3D derecho. */
+.page-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 1200px);
+  min-height: 100vh;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  pointer-events: none;
+}
+
+
+.masthead,
+.search-panel,
+.weather-result,
+.eco-analysis,
+.biodiversity-card,
+.page-footer a,
+button,
+input,
+select {
+  pointer-events: auto;
+}
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  min-height: 4.75rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: fit-content;
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.wordmark__symbol {
+  color: var(--telemetry-cyan);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.masthead__edition,
+.masthead__index {
+  margin: 0;
+  color: var(--mist);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.masthead__edition {
+  justify-self: center;
+}
+
+.masthead__edition span,
+.masthead__index span {
+  padding-inline: 0.35rem;
+  color: var(--accent);
+}
+
+.masthead__index {
+  justify-self: end;
+}
+
+main {
+  flex: 1;
+}
+
+.intro-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(13rem, 0.85fr);
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
+}
+
+.intro-copy {
+  max-width: 34rem;
+  text-shadow: 0 4px 24px rgba(5, 10, 20, 0.95);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent-strong);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.intro-copy > .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.eyebrow__rule {
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+}
+
+h1 {
+  margin: 1rem 0 1.25rem -0.05em;
+  font-family: var(--display);
+  font-size: clamp(3.2rem, 6.5vw, 5.4rem);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+
+h1 em {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.intro-copy__description {
+  max-width: 28rem;
+  margin: 1.25rem 0 0;
+  color: var(--mist);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.intro-copy__description::after {
+  content: "Explora una zona crítica para activar el paisaje y su biodiversidad";
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  border-radius: 999px;
+  background: rgba(6, 11, 22, 0.85);
+  color: var(--telemetry-emerald);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.intro-note {
+  justify-self: end;
+  width: min(100%, 14.5rem);
+  margin: 0 0 0.4rem;
+  padding: 0.85rem 0 0 1.1rem;
+  border-left: 1px solid rgba(148, 197, 255, 0.45);
+  text-shadow: 0 2px 16px rgba(5, 10, 20, 0.95);
+}
+
+.intro-note__number,
+.intro-note__coordinates,
+.margin-note__latitude {
+  color: var(--accent-strong);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+
+.intro-note p {
+  margin: 0.9rem 0;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.intro-note__coordinates {
+  color: var(--muted);
+}
+
+/* Grid editorial asimétrico con alto contraste WCAG AA/AAA. */
+.content-grid {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+  padding-bottom: 4rem;
+}
+
+.results-column {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.search-panel,
+.weather-result,
+.eco-analysis,
+.biodiversity-card {
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  background: var(--glass);
+  box-shadow: 0 20px 44px rgba(2, 6, 14, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.search-panel:hover,
+.weather-result:hover,
+.eco-analysis:hover,
+.biodiversity-card:hover {
+  border-color: rgba(148, 197, 255, 0.45);
+  background: var(--glass-hover);
+}
+
+.search-panel {
+  max-width: 100%;
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+}
+
+.search-panel h2 {
+  margin: 0.5rem 0 0;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.search-panel__hint {
+  margin: 0.75rem 0 1.6rem;
+  color: var(--mist);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 0.85rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.form-field label {
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 3.1rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(148, 197, 255, 0.4);
+  border-radius: 4px;
+  outline: none;
+  background-color: rgba(4, 8, 16, 0.88);
+  color: var(--white);
+  font-size: 0.9rem;
+}
+
+.form-field select {
+  color-scheme: dark;
+}
+
+.form-field select option {
+  background: #08101e;
+  color: var(--white);
+}
+
+.form-field input::placeholder {
+  color: #b0becd;
+  opacity: 1;
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible {
+  border-color: var(--telemetry-cyan);
+  outline: 2px solid var(--telemetry-cyan);
+  outline-offset: 2px;
+}
+
+.search-button {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.35rem;
+  margin-top: 0.15rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: #1a110a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.search-button:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+}
+
+.search-button:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+.search-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.search-button__arrow {
+  font-size: 1.2rem;
+}
+
+.status-region {
+  min-height: 1.5rem;
+  margin-top: 0.85rem;
+}
+
+.status-message,
+.error-message {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.status-message {
+  color: var(--telemetry-cyan);
+}
+
+.error-message {
+  color: #ff9e94;
+  font-weight: 700;
+}
+
+.search-panel__footnote {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.critical-access {
+  margin-top: 1.75rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.critical-access__intro h3 {
+  margin: 0.45rem 0 0;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.critical-access__intro > p:last-child {
+  margin: 0.5rem 0 1rem;
+  color: var(--mist);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.critical-access__label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.critical-access__controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.6rem;
+}
+
+.critical-access__controls select {
+  min-width: 0;
+  min-height: 3.1rem;
+  padding: 0.65rem 2rem 0.65rem 0.8rem;
+  border: 1px solid rgba(148, 197, 255, 0.4);
+  border-radius: 4px;
+  background-color: rgba(4, 8, 16, 0.88);
+  color: var(--white);
+  color-scheme: dark;
+  font-size: 0.85rem;
+}
+
+.critical-access__controls select option {
+  background: #08101e;
+  color: var(--white);
+}
+
+.critical-access__controls select:focus-visible,
+.critical-access__button:focus-visible {
+  outline: 2px solid var(--telemetry-cyan);
+  outline-offset: 2px;
+}
+
+.critical-access__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  min-height: 3.1rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: rgba(241, 183, 122, 0.14);
+  color: var(--accent-strong);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.critical-access__button:hover {
+  background: rgba(241, 183, 122, 0.24);
+}
+
+.critical-access__button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.critical-access__disclaimer {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.weather-result {
+  position: relative;
+  margin: 0;
+  padding: clamp(1.35rem, 2.8vw, 2rem);
+}
+
+.weather-result__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.weather-result__mark {
+  color: var(--telemetry-cyan);
+  font-size: 1.4rem;
+}
+
+.weather-result__location {
+  margin: 1rem 0 0.35rem;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: clamp(1.65rem, 2.6vw, 2.3rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.weather-result__condition {
+  margin: 0;
+  color: var(--mist);
+  font-size: 0.92rem;
+}
+
+.weather-result__temperature {
+  display: flex;
+  align-items: flex-start;
+  margin: 1.15rem 0 1.4rem -0.06em;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: clamp(4.2rem, 7vw, 6rem);
+  letter-spacing: -0.08em;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.weather-result__unit {
+  margin: 0.45rem 0 0 0.4rem;
+  color: var(--accent-strong);
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.weather-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  border-top: 1px solid var(--glass-border);
+}
+
+.weather-stats__item {
+  min-width: 0;
+  padding-top: 0.85rem;
+}
+
+.weather-stats__item + .weather-stats__item {
+  padding-left: 1rem;
+  border-left: 1px solid var(--glass-border);
+}
+
+.weather-stats dt {
+  color: var(--mist);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.weather-stats dd {
+  margin: 0.35rem 0 0;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: 1.55rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.weather-stats dd span + span {
+  color: var(--accent-strong);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.weather-result__source {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.eco-analysis,
+.biodiversity-card {
+  min-width: 0;
+  padding: clamp(1.3rem, 2.6vw, 1.9rem);
+}
+
+.eco-analysis__heading,
+.biodiversity-card__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.eco-analysis__heading h2,
+.biodiversity-card__heading h2 {
+  margin: 0.4rem 0 0;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.planting-status {
+  flex: 0 0 auto;
+  max-width: 10.5rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  color: var(--mist);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.planting-status--ideal {
+  border-color: var(--telemetry-emerald);
+  background: rgba(52, 211, 153, 0.16);
+  color: #a7f3d0;
+}
+
+.planting-status--moderate {
+  border-color: #f0cd83;
+  background: rgba(240, 205, 131, 0.16);
+  color: #ffdfa0;
+}
+
+.planting-status--critical {
+  border-color: #ff9a8b;
+  background: rgba(255, 154, 139, 0.16);
+  color: #ffc0b5;
+}
+
+.planting-status--unknown {
+  border-color: var(--muted);
+  color: var(--mist);
+}
+
+.eco-analysis__summary {
+  margin: 0.9rem 0;
+  color: var(--mist);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.ecosystem-risk {
+  margin: 0.9rem 0;
+  padding: 0.75rem 0.85rem;
+  border-left: 3px solid var(--accent);
+  background: rgba(241, 183, 122, 0.14);
+  color: var(--accent-strong);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.soil-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--glass-border);
+}
+
+.soil-stats > div {
+  min-width: 0;
+  padding: 0.85rem 0.6rem 0.85rem 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.soil-stats > div:nth-child(even) {
+  padding-left: 0.8rem;
+  border-left: 1px solid var(--glass-border);
+}
+
+.soil-stats dt {
+  color: var(--mist);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.soil-stats dd {
+  margin: 0.35rem 0 0;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: 1.35rem;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.soil-stats small {
+  color: var(--accent-strong);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.eco-analysis__caveat,
+.biodiversity-card__caveat {
+  margin: 0.95rem 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.biodiversity-card__source {
+  color: var(--telemetry-cyan);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.biodiversity-status {
+  margin: 0.85rem 0;
+  color: var(--mist);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.species-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.species-list li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.8rem 0.65rem;
+  border-top: 1px solid var(--glass-border);
+  border-radius: 4px;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+/* Clase activada al hacer clic en un árbol del bosque 3D. */
+.species-list li.is-highlighted-3d {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: var(--telemetry-emerald);
+}
+
+.species-list em {
+  color: var(--white);
+  font-family: var(--display);
+  font-size: 1.06rem;
+}
+
+.species-list__common,
+.species-list__family {
+  color: var(--mist);
+  font-size: 0.8rem;
+}
+
+.margin-note {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: min(100%, 24rem);
+  margin: 0.5rem 0 0 auto;
+  text-shadow: 0 2px 12px rgba(5, 10, 20, 0.95);
+}
+
+.margin-note__line {
+  flex: 0 0 2.25rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+.margin-note p {
+  margin: 0;
+  color: var(--mist);
+  font-family: var(--display);
+  font-size: 0.96rem;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.margin-note__latitude {
+  align-self: flex-end;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding: 1.1rem 0 1.45rem;
+  border-top: 1px solid var(--glass-border);
+  color: var(--mist);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Tooltip flotante al interactuar con el bosque 3D. */
+.tooltip-bosque-3d {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--telemetry-emerald);
+  border-radius: 6px;
+  background: rgba(6, 11, 22, 0.94);
+  color: var(--white);
+  font-size: 0.8rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  transform: translate(12px, 12px);
+}
+
+@media (max-width: 68rem) {
+  .page-shell {
+    width: 100%;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 42rem) {
+  .masthead {
+    grid-template-columns: 1fr auto;
+    min-height: 4.5rem;
+  }
+
+  .masthead__edition {
+    display: none;
+  }
+
+  .intro-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-block: 2.5rem 2rem;
+  }
+
+  .intro-note {
+    justify-self: start;
+    width: auto;
+    margin-left: 0.3rem;
+  }
+
+  .search-form,
+  .critical-access__controls {
+    grid-template-columns: 1fr;
+  }
+
+  .eco-analysis__heading {
+    flex-direction: column;
+  }
+
+  .planting-status {
+    max-width: none;
+  }
+
+  .page-footer {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

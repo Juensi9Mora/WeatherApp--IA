@@ -42,6 +42,10 @@ WeatherApp--IA/
 
 Sirve la carpeta mediante Live Server de VS Code (los módulos ES no funcionan al abrir el archivo directamente). Busca una ciudad o elige una de las zonas críticas para ver clima, suelo y registros de plantas. Se necesita conexión a internet para Open-Meteo, GBIF y Three.js desde jsDelivr. Si WebGL no está disponible, las consultas de datos siguen funcionando sin la escena animada.
 
+## Pruebas
+
+Ejecuta `npm test` con Node.js para correr las pruebas unitarias del diagnóstico del suelo y del renderizado de resultados.
+
 ## Enfoque elegido
 
 Open-Meteo aporta clima actual, humedad y temperatura del suelo, además de precipitación horaria para las últimas 24 horas. El diagnóstico de plantación es orientativo: no sustituye la selección de especies nativas ni la evaluación de campo. GBIF aporta hasta tres especies únicas dentro de una caja geográfica de ±0,35° por coordenada; la distancia este-oeste disminuye en latitudes altas, por lo que no es un radio circular uniforme ni un inventario exhaustivo. Las zonas y sus etiquetas son referencias editoriales, no límites ni evaluaciones oficiales de conservación.

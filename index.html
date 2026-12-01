@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Consulta las condiciones meteorológicas actuales de ciudades de todo el mundo."
+    >
+    <meta name="theme-color" content="#0c1018">
+    <title>El tiempo, en cualquier lugar</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" type="module"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="masthead">
+        <a class="wordmark" href="#inicio" aria-label="El tiempo, en cualquier lugar — inicio">
+          <span class="wordmark__symbol" aria-hidden="true">◒</span>
+          <span>Observatorio<br>del tiempo</span>
+        </a>
+        <p class="masthead__edition">Atlas meteorológico <span>·</span> Edición global</p>
+        <p class="masthead__index">01 <span>/</span> 04</p>
+      </header>
+
+      <main id="inicio">
+        <section class="intro-layout" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="eyebrow__rule"></span> El mundo, ahora</p>
+            <h1 id="page-title">El tiempo,<br>en cualquier <em>lugar.</em></h1>
+            <p class="intro-copy__description">
+              Una mirada a las condiciones de hoy, desde tu ciudad hasta el otro lado del mundo.
+            </p>
+          </div>
+
+          <aside class="intro-note" aria-label="Acerca de la consulta">
+            <span class="intro-note__number">01</span>
+            <p>Busca un lugar.<br>Lee el cielo.</p>
+            <span class="intro-note__coordinates" aria-hidden="true">LAT / LON</span>
+          </aside>
+        </section>
+
+        <div class="content-grid">
+          <canvas id="escena-clima" aria-hidden="true"></canvas>
+
+          <section class="search-panel" aria-labelledby="search-title">
+            <p class="eyebrow">Explorar el mapa</p>
+            <h2 id="search-title">¿Dónde miramos?</h2>
+            <p class="search-panel__hint">Elige un país o escribe directamente el nombre de una ciudad.</p>
+
+            <form id="city-form" class="search-form">
+              <div class="form-field">
+                <label for="country-select">País o territorio</label>
+                <select id="country-select" name="country">
+                  <option value="">Todos los países</option>
+                  <option value="AF">Afganistán</option>
+                  <option value="AL">Albania</option>
+                  <option value="DE">Alemania</option>
+                  <option value="AD">Andorra</option>
+                  <option value="AO">Angola</option>
+                  <option value="AI">Anguila</option>
+                  <option value="AQ">Antártida</option>
+                  <option value="AG">Antigua y Barbuda</option>
+                  <option value="SA">Arabia Saudita</option>
+                  <option value="DZ">Argelia</option>
+                  <option value="AR">Argentina</option>
+                  <option value="AM">Armenia</option>
+                  <option value="AW">Aruba</option>
+                  <option value="AU">Australia</option>
+                  <option value="AT">Austria</option>
+                  <option value="AZ">Azerbaiyán</option>
+                  <option value="BS">Bahamas</option>
+                  <option value="BD">Bangladés</option>
+                  <option value="BB">Barbados</option>
+                  <option value="BH">Baréin</option>
+                  <option value="BE">Bélgica</option>
+                  <option value="BZ">Belice</option>
+                  <option value="BJ">Benín</option>
+                  <option value="BM">Bermudas</option>
+                  <option value="BY">Bielorrusia</option>
+                  <option value="BO">Bolivia</option>
+                  <option value="BQ">Bonaire, San Eustaquio y Saba</option>
+                  <option value="BA">Bosnia y Herzegovina</option>
+                  <option value="BW">Botsuana</option>
+                  <option value="BR">Brasil</option>
+                  <option value="BN">Brunéi</option>
+                  <option value="BG">Bulgaria</option>
+                  <option value="BF">Burkina Faso</option>
+                  <option value="BI">Burundi</option>
+                  <option value="BT">Bután</option>
+                  <option value="CV">Cabo Verde</option>
+                  <option value="KH">Camboya</option>
+                  <option value="CM">Camerún</option>
+                  <option value="CA">Canadá</option>
+                  <option value="QA">Catar</option>
+                  <option value="TD">Chad</option>
+                  <option value="CZ">Chequia</option>
+                  <option value="CL">Chile</option>
+                  <option value="CN">China</option>
+                  <option value="CY">Chipre</option>
+                  <option value="VA">Ciudad del Vaticano</option>
+                  <option value="CO">Colombia</option>
+                  <option value="KM">Comoras</option>
+                  <option value="KP">Corea del Norte</option>
+                  <option value="KR">Corea del Sur</option>
+                  <option value="CI">Costa de Marfil</option>
+                  <option value="CR">Costa Rica</option>
+                  <option value="HR">Croacia</option>
+                  <option value="CU">Cuba</option>
+                  <option value="CW">Curazao</option>
+                  <option value="DK">Dinamarca</option>
+                  <option value="DM">Dominica</option>
+                  <option value="EC">Ecuador</option>
+                  <option value="EG">Egipto</option>
+                  <option value="SV">El Salvador</option>
+                  <option value="AE">Emiratos Árabes Unidos</option>
+                  <option value="ER">Eritrea</option>
+                  <option value="SK">Eslovaquia</option>
+                  <option value="SI">Eslovenia</option>
+                  <option value="ES">España</option>
+                  <option value="US">Estados Unidos</option>
+                  <option value="EE">Estonia</option>
+                  <option value="SZ">Esuatini</option>
+                  <option value="ET">Etiopía</option>
+                  <option value="PH">Filipinas</option>
+                  <option value="FI">Finlandia</option>
+                  <option value="FJ">Fiyi</option>
+                  <option value="FR">Francia</option>
+                  <option value="GA">Gabón</option>
+                  <option value="GM">Gambia</option>
+                  <option value="GE">Georgia</option>
+                  <option value="GH">Ghana</option>
+                  <option value="GI">Gibraltar</option>
+                  <option value="GD">Granada</option>
+                  <option value="GR">Grecia</option>
+                  <option value="GL">Groenlandia</option>
+                  <option value="GP">Guadalupe</option>
+                  <option value="GU">Guam</option>
+                  <option value="GT">Guatemala</option>
+                  <option value="GF">Guayana Francesa</option>
+                  <option value="GG">Guernsey</option>
+                  <option value="GN">Guinea</option>
+                  <option value="GQ">Guinea Ecuatorial</option>
+                  <option value="GW">Guinea-Bisáu</option>
+                  <option value="GY">Guyana</option>
+                  <option value="HT">Haití</option>
+                  <option value="HN">Honduras</option>
+                  <option value="HK">Hong Kong</option>
+                  <option value="HU">Hungría</option>
+                  <option value="IN">India</option>
+                  <option value="ID">Indonesia</option>
+                  <option value="IQ">Irak</option>
+                  <option value="IR">Irán</option>
+                  <option value="IE">Irlanda</option>
+                  <option value="BV">Isla Bouvet</option>
+                  <option value="IM">Isla de Man</option>
+                  <option value="CX">Isla de Navidad</option>
+                  <option value="NF">Isla Norfolk</option>
+                  <option value="IS">Islandia</option>
+                  <option value="AX">Islas Åland</option>
+                  <option value="KY">Islas Caimán</option>
+                  <option value="CC">Islas Cocos</option>
+                  <option value="CK">Islas Cook</option>
+                  <option value="FO">Islas Feroe</option>
+                  <option value="GS">Islas Georgias del Sur y Sandwich del Sur</option>
+                  <option value="HM">Islas Heard y McDonald</option>
+                  <option value="FK">Islas Malvinas</option>
+                  <option value="MP">Islas Marianas del Norte</option>
+                  <option value="MH">Islas Marshall</option>
+                  <option value="UM">Islas menores alejadas de EE. UU.</option>
+                  <option value="PN">Islas Pitcairn</option>
+                  <option value="SB">Islas Salomón</option>
+                  <option value="TC">Islas Turcas y Caicos</option>
+                  <option value="VG">Islas Vírgenes Británicas</option>
+                  <option value="VI">Islas Vírgenes de EE. UU.</option>
+                  <option value="IL">Israel</option>
+                  <option value="IT">Italia</option>
+                  <option value="JM">Jamaica</option>
+                  <option value="JP">Japón</option>
+                  <option value="JE">Jersey</option>
+                  <option value="JO">Jordania</option>
+                  <option value="KZ">Kazajistán</option>
+                  <option value="KE">Kenia</option>
+                  <option value="KG">Kirguistán</option>
+                  <option value="KI">Kiribati</option>
+                  <option value="KW">Kuwait</option>
+                  <option value="LA">Laos</option>
+                  <option value="LS">Lesoto</option>
+                  <option value="LV">Letonia</option>
+                  <option value="LB">Líbano</option>
+                  <option value="LR">Liberia</option>
+                  <option value="LY">Libia</option>
+                  <option value="LI">Liechtenstein</option>
+                  <option value="LT">Lituania</option>
+                  <option value="LU">Luxemburgo</option>
+                  <option value="MO">Macao</option>
+                  <option value="MK">Macedonia del Norte</option>
+                  <option value="MG">Madagascar</option>
+                  <option value="MY">Malasia</option>
+                  <option value="MW">Malaui</option>
+                  <option value="MV">Maldivas</option>
+                  <option value="ML">Malí</option>
+                  <option value="MT">Malta</option>
+                  <option value="MA">Marruecos</option>
+                  <option value="MQ">Martinica</option>
+                  <option value="MU">Mauricio</option>
+                  <option value="MR">Mauritania</option>
+                  <option value="YT">Mayotte</option>
+                  <option value="MX">México</option>
+                  <option value="FM">Micronesia</option>
+                  <option value="MD">Moldavia</option>
+                  <option value="MC">Mónaco</option>
+                  <option value="MN">Mongolia</option>
+                  <option value="ME">Montenegro</option>
+                  <option value="MS">Montserrat</option>
+                  <option value="MZ">Mozambique</option>
+                  <option value="MM">Myanmar</option>
+                  <option value="NA">Namibia</option>
+                  <option value="NR">Nauru</option>
+                  <option value="NP">Nepal</option>
+                  <option value="NI">Nicaragua</option>
+                  <option value="NE">Níger</option>
+                  <option value="NG">Nigeria</option>
+                  <option value="NU">Niue</option>
+                  <option value="NO">Noruega</option>
+                  <option value="NC">Nueva Caledonia</option>
+                  <option value="NZ">Nueva Zelanda</option>
+                  <option value="OM">Omán</option>
+                  <option value="NL">Países Bajos</option>
+                  <option value="PK">Pakistán</option>
+                  <option value="PW">Palaos</option>
+                  <option value="PS">Palestina</option>
+                  <option value="PA">Panamá</option>
+                  <option value="PG">Papúa Nueva Guinea</option>
+                  <option value="PY">Paraguay</option>
+                  <option value="PE">Perú</option>
+                  <option value="PF">Polinesia Francesa</option>
+                  <option value="PL">Polonia</option>
+                  <option value="PT">Portugal</option>
+                  <option value="PR">Puerto Rico</option>
+                  <option value="GB">Reino Unido</option>
+                  <option value="CF">República Centroafricana</option>
+                  <option value="CD">República Democrática del Congo</option>
+                  <option value="DO">República Dominicana</option>
+                  <option value="CG">República del Congo</option>
+                  <option value="RE">Reunión</option>
+                  <option value="RW">Ruanda</option>
+                  <option value="RO">Rumanía</option>
+                  <option value="RU">Rusia</option>
+                  <option value="EH">Sáhara Occidental</option>
+                  <option value="WS">Samoa</option>
+                  <option value="AS">Samoa Americana</option>
+                  <option value="BL">San Bartolomé</option>
+                  <option value="KN">San Cristóbal y Nieves</option>
+                  <option value="SM">San Marino</option>
+                  <option value="MF">San Martín (Francia)</option>
+                  <option value="SX">San Martín (Países Bajos)</option>
+                  <option value="PM">San Pedro y Miquelón</option>
+                  <option value="VC">San Vicente y las Granadinas</option>
+                  <option value="SH">Santa Elena, Ascensión y Tristán de Acuña</option>
+                  <option value="LC">Santa Lucía</option>
+                  <option value="ST">Santo Tomé y Príncipe</option>
+                  <option value="SN">Senegal</option>
+                  <option value="RS">Serbia</option>
+                  <option value="SC">Seychelles</option>
+                  <option value="SL">Sierra Leona</option>
+                  <option value="SG">Singapur</option>
+                  <option value="SY">Siria</option>
+                  <option value="SO">Somalia</option>
+                  <option value="LK">Sri Lanka</option>
+                  <option value="ZA">Sudáfrica</option>
+                  <option value="SD">Sudán</option>
+                  <option value="SS">Sudán del Sur</option>
+                  <option value="SE">Suecia</option>
+                  <option value="CH">Suiza</option>
+                  <option value="SR">Surinam</option>
+                  <option value="SJ">Svalbard y Jan Mayen</option>
+                  <option value="TH">Tailandia</option>
+                  <option value="TW">Taiwán</option>
+                  <option value="TZ">Tanzania</option>
+                  <option value="TJ">Tayikistán</option>
+                  <option value="IO">Territorio Británico del Océano Índico</option>
+                  <option value="TF">Territorios Australes Franceses</option>
+                  <option value="TL">Timor Oriental</option>
+                  <option value="TG">Togo</option>
+                  <option value="TK">Tokelau</option>
+                  <option value="TO">Tonga</option>
+                  <option value="TT">Trinidad y Tobago</option>
+                  <option value="TN">Túnez</option>
+                  <option value="TM">Turkmenistán</option>
+                  <option value="TR">Turquía</option>
+                  <option value="TV">Tuvalu</option>
+                  <option value="UA">Ucrania</option>
+                  <option value="UG">Uganda</option>
+                  <option value="UY">Uruguay</option>
+                  <option value="UZ">Uzbekistán</option>
+                  <option value="VU">Vanuatu</option>
+                  <option value="VE">Venezuela</option>
+                  <option value="VN">Vietnam</option>
+                  <option value="WF">Wallis y Futuna</option>
+                  <option value="YE">Yemen</option>
+                  <option value="DJ">Yibuti</option>
+                  <option value="ZM">Zambia</option>
+                  <option value="ZW">Zimbabue</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="city-input">Ciudad</label>
+                <input
+                  id="city-input"
+                  name="city"
+                  type="text"
+                  placeholder="Ej. Bogotá, Kioto, Reikiavik"
+                  autocomplete="off"
+                  required
+                >
+              </div>
+
+              <button class="search-button" type="submit">
+                <span>Consultar el tiempo</span>
+                <span class="search-button__arrow" aria-hidden="true">↗</span>
+              </button>
+            </form>
+
+            <section class="critical-access" aria-labelledby="critical-title">
+              <div class="critical-access__intro">
+                <p class="eyebrow">Atlas de conservación</p>
+                <h3 id="critical-title">Zonas críticas globales</h3>
+                <p>Consulta clima, suelo y registros de plantas en ecosistemas bajo presión.</p>
+              </div>
+              <label class="critical-access__label" for="critical-zone-select">
+                Explorar un ecosistema
+              </label>
+              <div class="critical-access__controls">
+                <select id="critical-zone-select" name="critical-zone">
+                  <option value="">Selecciona una zona crítica</option>
+                  <option value="magdalena-dry-forest">Bosque seco tropical · Valle del Magdalena, Colombia</option>
+                  <option value="sumapaz-paramo">Páramo de Sumapaz, Colombia</option>
+                  <option value="chiquitano-forest">Bosque Chiquitano, Bolivia</option>
+                  <option value="brazilian-cerrado">Cerrado brasileño, Brasil</option>
+                  <option value="kalimantan-peatlands">Bosques y turberas de Kalimantan, Borneo</option>
+                  <option value="central-american-dry-corridor">Corredor Seco Centroamericano, Honduras</option>
+                  <option value="paraguayan-atlantic-forest">Bosque Atlántico del Alto Paraná, Paraguay</option>
+                </select>
+                <button id="critical-zone-button" class="critical-access__button" type="button">
+                  Ver zona <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+              <p class="critical-access__disclaimer">
+                Sitios representativos; las etiquetas de riesgo y protección son orientativas, no una evaluación oficial del sitio.
+              </p>
+            </section>
+
+            <div class="status-region" aria-live="polite" aria-atomic="true">
+              <p id="status" class="status-message" role="status"></p>
+              <p id="error" class="error-message" role="alert" hidden></p>
+            </div>
+            <p class="search-panel__footnote">Sin fronteras. Sin pronósticos a ciegas.</p>
+          </section>
+
+          <div class="results-column">
+            <section
+              id="weather-card"
+              class="weather-result"
+              aria-labelledby="location"
+              aria-live="polite"
+              hidden
+            >
+              <div class="weather-result__topline">
+                <p class="eyebrow">Condiciones actuales</p>
+                <span class="weather-result__mark" aria-hidden="true">✳</span>
+              </div>
+              <h2 id="location" class="weather-result__location"></h2>
+              <p id="condition" class="weather-result__condition"></p>
+              <p class="weather-result__temperature">
+                <span id="temperature"></span><span class="weather-result__unit">°C</span>
+              </p>
+              <dl class="weather-stats">
+                <div class="weather-stats__item">
+                  <dt>Viento</dt>
+                  <dd><span id="wind"></span> <span>km/h</span></dd>
+                </div>
+                <div class="weather-stats__item">
+                  <dt>Humedad</dt>
+                  <dd><span id="humidity"></span><span>%</span></dd>
+                </div>
+              </dl>
+              <p class="weather-result__source">Datos de Open-Meteo</p>
+            </section>
+
+            <section
+              id="planting-diagnosis"
+              class="eco-analysis"
+              aria-labelledby="planting-title"
+              aria-live="polite"
+              hidden
+            >
+              <div class="eco-analysis__heading">
+                <div>
+                  <p class="eyebrow">Lectura del suelo</p>
+                  <h2 id="planting-title">¿Es buen momento para plantar?</h2>
+                </div>
+                <span id="planting-status" class="planting-status"></span>
+              </div>
+              <p id="planting-summary" class="eco-analysis__summary"></p>
+              <p id="ecosystem-risk" class="ecosystem-risk" hidden></p>
+              <dl class="soil-stats">
+                <div>
+                  <dt>Humedad · 0–1 cm</dt>
+                  <dd><span id="soil-moisture-surface"></span> <small>m³/m³</small></dd>
+                </div>
+                <div>
+                  <dt>Humedad · 3–9 cm</dt>
+                  <dd><span id="soil-moisture-root"></span> <small>m³/m³</small></dd>
+                </div>
+                <div>
+                  <dt>Temperatura · suelo</dt>
+                  <dd><span id="soil-temperature"></span> <small>°C</small></dd>
+                </div>
+                <div>
+                  <dt>Lluvia · últimas 24 h</dt>
+                  <dd><span id="rain-24h"></span> <small>mm</small></dd>
+                </div>
+              </dl>
+              <p class="eco-analysis__caveat">
+                Orientación general basada en datos meteorológicos horarios; la especie, estación y condiciones del sitio determinan la viabilidad real.
+              </p>
+            </section>
+
+            <section
+              id="biodiversity-card"
+              class="biodiversity-card"
+              aria-labelledby="biodiversity-title"
+              aria-live="polite"
+              hidden
+            >
+              <div class="biodiversity-card__heading">
+                <div>
+                  <p class="eyebrow">Registros de biodiversidad</p>
+                  <h2 id="biodiversity-title">Plantas observadas</h2>
+                </div>
+                <span class="biodiversity-card__source">GBIF</span>
+              </div>
+              <p id="biodiversity-status" class="biodiversity-status" role="status"></p>
+              <ul id="species-list" class="species-list"></ul>
+              <p class="biodiversity-card__caveat">
+                Registros dentro de una caja geográfica aproximada de ±0,35°; no equivale a un inventario completo del ecosistema.
+              </p>
+            </section>
+
+            <aside class="margin-note" aria-label="Nota editorial">
+              <span class="margin-note__line" aria-hidden="true"></span>
+              <p>Una pequeña ventana<br>al clima del planeta.</p>
+              <span class="margin-note__latitude">35° 41′ N</span>
+            </aside>
+          </div>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        <span>Un atlas para mirar hacia arriba.</span>
+        <span>Temperatura en grados Celsius</span>
+      </footer>
+    </div>
+  </body>
+</html>
